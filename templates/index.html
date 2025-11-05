@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Quotation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>/* Basic styling for demonstration */</style>
+</head>
+<body>
+  <h2>Create Quotation</h2>
+  <form action="/preview" method="post">
+    <label for="company_name">Company Name:</label>
+    <input type="text" id="company_name" name="company_name" required title="Enter the company name" placeholder="Company Name"><br>
+
+    <label for="client_name">Client Name:</label>
+    <input type="text" id="client_name" name="client_name" required title="Enter the client's name" placeholder="Client Name"><br>
+
+    <label for="quotation_no">Quotation No:</label>
+    <input type="text" id="quotation_no" name="quotation_no" required title="Enter the quotation number" placeholder="Quotation Number"><br>
+
+    <label for="quotation_date">Quotation Date:</label>
+    <input type="date" id="quotation_date" name="quotation_date" required title="Select the quotation date"><br>
+
+    <h3>Products</h3>
+    <table>
+      <tr><th>Product</th><th>Size</th><th>Qty</th><th>Price</th><th>Amount</th></tr>
+      {% for i in range(1,6) %}
+      <tr>
+        <td><label for="product_{{i}}" class="sr-only">Product {{i}}</label><input type="text" id="product_{{i}}" name="product_{{i}}" title="Enter product name" placeholder="Product Name"></td>
+        <td><label for="size_{{i}}" class="sr-only">Size {{i}}</label><input type="text" id="size_{{i}}" name="size_{{i}}" title="Enter product size" placeholder="Size"></td>
+        <td><label for="qty_{{i}}" class="sr-only">Quantity {{i}}</label><input type="number" id="qty_{{i}}" name="qty_{{i}}" step="any" title="Enter quantity" placeholder="Qty"></td>
+        <td><label for="price_{{i}}" class="sr-only">Price {{i}}</label><input type="number" id="price_{{i}}" name="price_{{i}}" step="any" title="Enter unit price" placeholder="Price"></td>
+        <td><label for="amount_{{i}}" class="sr-only">Amount {{i}}</label><input type="number" id="amount_{{i}}" name="amount_{{i}}" step="any" title="Enter total amount" placeholder="Amount"></td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <button type="submit">Preview Quotation</button>
+  </form>
+</body>
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0, 0, 0, 0); border: 0;
+  }
+</style>
+</html>
